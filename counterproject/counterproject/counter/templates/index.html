@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>counter</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="contaier">
+       <div><h1>Counter</h1></div>
+        <div><p>{{request.session.counter}}</p></div>
+        <div><button><a href="{% url "counter:reset" %}" >reset counter</a></button></div>
+        <div><button><a href="{% url "counter:incrementby2" %}" >increment by 2</a></button></div>
+    
+        <div>
+
+            
+            
+    <form action="{% url "counter:increment_from_form" %}" method="post">
+        {% csrf_token %}
+        
+        <input type="text" name="num" placeholder="enter count up number">
+        <br>
+        <input type="submit" value="count_up">
+
+
+
+    </form>
+        </div>
+        
+    </div>
+    
+
+
+
+</body>
+</html>

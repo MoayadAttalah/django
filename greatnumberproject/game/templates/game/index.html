@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>great number game</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static "game/style.css" %}">
+</head>
+<body>
+    
+<h1>Welcome To The Great Number Game!</h1>
+<p>I'm thinking of a number between 1 and 100</p>
+<p>Take a guess!</p>
+
+
+<form action="{% url "game:index" %}" method="post">
+    {% csrf_token %}
+        <input type="text" name="guess" placeholder="number here">
+        <input type="submit" value="Submit">
+    </form>
+{% if request.method == "POST" %}
+{% if state == 0 %}
+<p class="result correct">great! {{request.sesstion.random_num}} was the number</p>
+<button><a href="{% url "game:play_agin" %}">play again!</a></button>
+{% elif state == 1 %}
+<p class="result wrong">too high</p>
+{% else %}
+<p class="result wrong">too low</p>
+
+{% endif %}
+{% endif %}
+</body>
+</html>

@@ -1,0 +1,115 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 60px 20px;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+    color: #1e3a8a;
+    background: linear-gradient(135deg, #dfeafb, #d0dff5) fixed;
+}
+
+h1 {
+    margin: 0 0 16px;
+    font-size: 40px;
+}
+
+/* "I'm thinking of a number..." */
+h1 + p {
+    margin: 0 0 20px;
+    font-size: 24px;
+    color: #3b5ba5;
+}
+
+/* "Take a guess!" */
+h1 + p + p {
+    margin: 0 0 32px;
+    font-size: 18px;
+    font-style: italic;
+    color: #555;
+}
+
+form {
+    max-width: 450px;
+    margin: 0 auto 30px;
+    padding: 34px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(30, 58, 138, 0.15);
+}
+
+input[type="text"],
+input[type="submit"] {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 8px;
+}
+
+input[type="text"] {
+    margin-bottom: 16px;
+    text-align: center;
+    border: 2px solid #ccc;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+input[type="submit"] {
+    font-weight: bold;
+    color: #fff;
+    background: #3b82f6;
+    border: none;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    background: #2563eb;
+}
+
+/* Result messages */
+.result {
+    max-width: 450px;
+    margin: 0 auto 20px;
+    padding: 16px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #fff;
+    border-radius: 8px;
+}
+
+.correct {
+    background: #15803d;
+}
+
+.wrong {
+    background: #dc2626;
+}
+
+/* Play again */
+button {
+    padding: 0;
+    background: #3b82f6;
+    border: none;
+    border-radius: 8px;
+}
+
+button:hover {
+    background: #2563eb;
+}
+
+button a {
+    display: block;
+    padding: 12px 28px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+    text-decoration: none;
+}

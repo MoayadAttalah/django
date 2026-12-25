@@ -12,12 +12,12 @@ def root(request):
 
 def index(request):
     
-    return HttpResponse("{}")
+    return HttpResponse("placeholder to later display a list of all blogs")
 
 
 def new(request):
     
-    return HttpResponse("{}")
+    return HttpResponse("{placeholder to display a new form to create a new blog}")
 
 
 def create(request):
@@ -37,5 +37,4 @@ def distroy(request,number):
     return redirect("/blog")
 
 def jresponse(request):
-    return JsonResponse({"name":"moayad","age":"26"})
- 
+    return JsonResponse({"title":"my first blog","content":"hi im learning django "})

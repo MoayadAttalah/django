@@ -1,0 +1,111 @@
+C:\Users\moaya\OneDrive\Desktop\django\Usershell
+(.venv) λ python manage.py shell
+12 objects imported automatically (use -v 2 for details).
+
+Python 3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
+Type 'copyright', 'credits' or 'license' for more information
+IPython 9.19.1 -- An enhanced Interactive Python. Type '?' for help.
+Tip: Happy new year!
+
+In [1]: from User.models import User
+
+In [2]: User.objects.create(first_name="moayad",last_name="attalah",email_address="moayad@gmail.com",age=26)
+Out[2]: <User: User object (1)>
+
+In [3]: User.objects.create(first_name="mickel",last_name="john",email_address="omar@gmail.com",age=28)
+Out[3]: <User: User object (2)>
+
+In [4]: User.objects.create(first_name="stephany",last_name="rose",email_address="sara@gmail.com",age=18)
+Out[4]: <User: User object (3)>
+
+In [5]: User.objects.all()
+Out[5]: <QuerySet [<User: User object (1)>, <User: User object (2)>, <User: User object (3)>]>
+
+In [6]: all_data=User.object.all()
+---------------------------------------------------------------------------
+AttributeError                            Traceback (most recent call last)
+Cell In[6], line 1
+----> 1 all_data=User.object.all()
+
+AttributeError: type object 'User' has no attribute 'object'
+
+In [7]: all_data=User.objects.all()
+
+In [8]: for value in all_data:
+   ...:     print(value)
+   ...:
+User object (1)
+User object (2)
+User object (3)
+
+In [9]: for value in all_data:
+   ...:     print(f"{vlaue.first_name}>>>>>>>{vlaue.last_name}>>>>>>>{vlaue.email_address}>>>>>>{value.age}")
+   ...:
+---------------------------------------------------------------------------
+NameError                                 Traceback (most recent call last)
+Cell In[9], line 2
+      1 for value in all_data:
+----> 2     print(f"{vlaue.first_name}>>>>>>>{vlaue.last_name}>>>>>>>{vlaue.email_address}>>>>>>{value.age}")
+
+NameError: name 'vlaue' is not defined
+
+In [10]: for value in all_data:
+    ...:     print(f"{value.first_name}>>>>>>>{value.last_name}>>>>>>>{value.email_address}>>>>>>{value.age}")
+    ...:
+moayad>>>>>>>attalah>>>>>>>moayad@gmail.com>>>>>>26
+mickel>>>>>>>john>>>>>>>omar@gmail.com>>>>>>28
+stephany>>>>>>>rose>>>>>>>sara@gmail.com>>>>>>18
+
+In [11]: User.objects.last()
+Out[11]: <User: User object (3)>
+
+In [12]: User.objects.first()
+Out[12]: <User: User object (1)>
+
+In [13]: p=User.objects.last()
+
+In [14]: print(p)
+User object (3)
+
+In [15]: p=User.objects.first()
+
+In [16]: print(p)
+User object (1)
+
+In [17]: p=User.objects.get(id=)
+  Cell In[17], line 1
+    p=User.objects.get(id=)
+                       ^
+SyntaxError: expected argument value expression
+
+
+In [18]: p=User.objects.get(id=3)
+
+In [19]: p.last_name="pancakes"
+
+In [20]: p.save()
+
+In [21]: p=User.objects.all().order_by("first_name")
+
+In [22]: for value in p:
+    ...:     print(f"{value.first_name}>>>>>>>{value.last_name}>>>>>>>{value.email_address}>>>>>>{value.age}")
+    ...:
+mickel>>>>>>>john>>>>>>>omar@gmail.com>>>>>>28
+moayad>>>>>>>attalah>>>>>>>moayad@gmail.com>>>>>>26
+stephany>>>>>>>pancakes>>>>>>>sara@gmail.com>>>>>>18
+
+In [23]: p=User.objects.all().order_by("-first_name")
+
+In [24]: for value in p:
+    ...:     print(f"{value.first_name}>>>>>>>{value.last_name}>>>>>>>{value.email_address}>>>>>>{value.age}")
+    ...:
+stephany>>>>>>>pancakes>>>>>>>sara@gmail.com>>>>>>18
+moayad>>>>>>>attalah>>>>>>>moayad@gmail.com>>>>>>26
+mickel>>>>>>>john>>>>>>>omar@gmail.com>>>>>>28
+
+In [25]: %history -o -p -f commands.txt
+
+In [26]: exit()
+
+C:\Users\moaya\OneDrive\Desktop\django\Usershell
+(.venv) λ

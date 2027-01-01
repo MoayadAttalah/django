@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static "User/css/style.css" %}">
+</head>
+<body>
+    <h1>All the Users</h1>
+<table border="1">
+    <tr><th>ID</th><th>Name</th><th>Email</th><th>Age</th><th>Option to delete</th></tr>
+
+{% for info in info  %}
+<tr><td>{{info.pk}}</td><td>{{info.first_name}} {{info.last_name}}</td><td>{{info.email_address}}</td><td>{{info.age}}</td> <td>
+    <form action="{% url "User:delete" %}" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="object_to_delete" value="{{info.pk}}">
+        <button type="submit">delete</button>
+
+
+</form>
+</td></tr>
+
+
+
+{% endfor %}
+
+
+
+
+</table>
+
+<hr>
+
+
+
+<h1>Add a user</h1>
+
+    <form action="{% url "User:process" %}" method="post">
+        {% csrf_token %}
+        <label for="fname">First Name*</label>
+        <input type="text" name="first_name" id="fname" required autofocus autocomplete="off" >
+        <label for="lname">Last Name*</label>
+        <input type="text" name="last_name" id="lname" required autofocus autocomplete="off" >
+        <br>
+        <label for="email">Email*</label>
+        <input type="email" name="email" id="email" required autofocus autocomplete="off" >
+        <label for="age">Age*</label>
+        <input type="number" name="age" id="age" required autofocus autocomplete="off" >
+        <br>
+
+        <button type="submit"> Add</button>
+
+
+
+    </form>
+</body>
+</html>
